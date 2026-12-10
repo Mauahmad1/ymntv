@@ -1,0 +1,38 @@
+name: Update Bangla IPTV Playlist
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bangla-iptv-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check streams and build playlist
+        run: python checker.py
+      - name: Commit updated playlist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live-bangla.m3u
+          if git diff --cached --quiet; then
+            echo "Playlist unchanged; no commit needed."
+          else
+            git commit -m "Update live Bangla IPTV playlist"
+            git push
+          fi
