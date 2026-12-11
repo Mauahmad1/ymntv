@@ -1,10 +1,7 @@
 
 #!/usr/bin/env python3
-"""Build live-only Bengali IPTV playlists in M3U and JSON formats.
+"""Build live-only Bengali IPTV playlists in M3U and JSON formats."""
 
-Only Bengali/Bangla channels are selected. Each stream is attempted up to two
-times; a stream is kept if either attempt succeeds.
-"""
 from __future__ import annotations
 
 import concurrent.futures
@@ -45,6 +42,101 @@ BANGLA_GROUP_WORDS = (
 BANGLA_LANGUAGE_VALUES = {"ben", "bn", "beng", "bengali", "bangla"}
 
 
+# --------------------------------------------------
+# CHANNEL CATEGORY LISTS
+# --------------------------------------------------
+
+BD_NEWS = {
+    "somoy tv",
+    "jamuna tv",
+    "ekattor tv",
+    "channel 24",
+    "independent tv",
+    "ntv news",
+    "desh tv",
+    "channel 9",
+    "asian tv",
+    "atn news",
+    "news24",
+    "bangla vision news",
+}
+
+BD_ENTERTAINMENT = {
+    "channel i",
+    "rtv",
+    "ntv",
+    "maasranga",
+    "maasranga tv",
+    "deepto tv",
+    "bangla tv",
+    "bangla vision",
+    "banglavision",
+    "atn bangla",
+    "boishakhi tv",
+    "bijoy tv",
+    "gaan bangla",
+    "amar digital tv",
+    "my tv",
+    "btv",
+    "ekushey tv",
+    "music bangla",
+    "sonar bangla",
+}
+
+BD_SPORTS = {
+    "t sports",
+    "t-sports",
+    "gazi tv",
+    "gazi television",
+}
+
+KOLKATA_CHANNELS = {
+    "star jalsha",
+    "zee bangla",
+    "zee bangla cinema",
+    "abp ananda",
+    "kolkata tv",
+    "news18 bangla",
+    "r plus",
+    "r bangla",
+    "rupashi bangla",
+    "aakash aath",
+    "ananda tv",
+    "ananda kolkata",
+    "calcutta news",
+    "sangeet bangla",
+    "sun bangla",
+    "enter10 bangla",
+    "chitram tv",
+    "dhoom music",
+    "akhon kolkata",
+}
+
+
+def normalize_name(name: str) -> str:
+    return " ".join(name.casefold().split())
+
+
+def m3u_category(entry) -> int:
+    """Return sorting priority for M3U channels."""
+
+    name = normalize_name(entry.name)
+
+    if name in BD_NEWS:
+        return 0
+
+    if name in BD_ENTERTAINMENT:
+        return 1
+
+    if name in BD_SPORTS:
+        return 2
+
+    if name in KOLKATA_CHANNELS:
+        return 3
+
+    return 4
+
+
 @dataclass
 class Entry:
     lines: list[str]
@@ -54,7 +146,10 @@ class Entry:
 
     @property
     def name(self) -> str:
-        return self.info.rsplit(",", 1)[-1].strip() if "," in self.info else ""
+        return (
+            self.info.rsplit(",", 1)[-1].strip()
+            if "," in self.info else ""
+        )
 
     def metadata(self, key: str) -> str:
         match = re.search(
@@ -65,11 +160,19 @@ class Entry:
         return match.group(1).strip() if match else ""
 
 
+# --------------------------------------------------
+# FETCH AND PARSE PLAYLISTS
+# --------------------------------------------------
+
 def fetch_text(url: str, timeout: int) -> str:
     req = Request(
         url,
-        headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "*/*"
+        }
     )
+
     with urlopen(req, timeout=timeout) as response:
         data = response.read(15 * 1024 * 1024)
         charset = response.headers.get_content_charset() or "utf-8"
@@ -82,8 +185,8 @@ def parse_playlist(text: str, source: str) -> list[Entry]:
         for line in text.replace("\ufeff", "").splitlines()
     ]
 
-    entries: list[Entry] = []
-    current: list[str] = []
+    entries = []
+    current = []
     info = ""
 
     for line in lines:
@@ -107,6 +210,10 @@ def parse_playlist(text: str, source: str) -> list[Entry]:
 
     return entries
 
+
+# --------------------------------------------------
+# BANGLA CHANNEL FILTER
+# --------------------------------------------------
 
 def is_bangla(entry: Entry) -> bool:
     name = entry.name.casefold()
@@ -137,6 +244,10 @@ def is_bangla(entry: Entry) -> bool:
         for known in KNOWN_BANGLA_NAMES
     )
 
+
+# --------------------------------------------------
+# STREAM HEADERS
+# --------------------------------------------------
 
 def headers_for(entry: Entry) -> dict[str, str]:
     headers = {
@@ -172,6 +283,10 @@ def read_url(
         return response.geturl(), data
 
 
+# --------------------------------------------------
+# HLS STREAM CHECK
+# --------------------------------------------------
+
 def probe_hls(
     url: str,
     headers: dict[str, str],
@@ -193,7 +308,7 @@ def probe_hls(
             if x.strip()
         ]
 
-        # Master playlist: follow the first variant.
+        # Master playlist: follow first variant.
         target = None
 
         for index, line in enumerate(lines[:-1]):
@@ -209,7 +324,7 @@ def probe_hls(
                 depth + 1
             )
 
-        # Media playlist: verify at least one actual media segment.
+        # Media playlist: verify an actual segment.
         segment = next(
             (
                 x for x in lines
@@ -233,6 +348,10 @@ def probe_hls(
 
     return len(data) > 0
 
+
+# --------------------------------------------------
+# CHECK STREAM
+# --------------------------------------------------
 
 def check_entry(
     entry: Entry,
@@ -282,20 +401,17 @@ def check_entry(
     return False, last_error
 
 
-def build_json_playlist(live: list[Entry]) -> dict:
-    """Group live streams by channel name and assign server numbers."""
+# --------------------------------------------------
+# BUILD JSON PLAYLIST
+# --------------------------------------------------
 
+def build_json_playlist(live: list[Entry]) -> dict:
     channels = {}
     channel_order = []
 
     for entry in live:
-        name = entry.name.strip()
-
-        if not name:
-            name = "Unknown Channel"
-
-        # Case-insensitive grouping.
-        normalized_name = " ".join(name.casefold().split())
+        name = entry.name.strip() or "Unknown Channel"
+        normalized_name = normalize_name(name)
 
         if normalized_name not in channels:
             channels[normalized_name] = {
@@ -305,11 +421,11 @@ def build_json_playlist(live: list[Entry]) -> dict:
                 "tvg_id": entry.metadata("tvg-id"),
                 "servers": {}
             }
+
             channel_order.append(normalized_name)
 
         channel = channels[normalized_name]
 
-        # Fill missing metadata if another source has it.
         if not channel["logo"]:
             channel["logo"] = entry.metadata("tvg-logo")
 
@@ -319,7 +435,6 @@ def build_json_playlist(live: list[Entry]) -> dict:
         if not channel["tvg_id"]:
             channel["tvg_id"] = entry.metadata("tvg-id")
 
-        # Avoid duplicate URLs within the same channel.
         if entry.url not in channel["servers"].values():
             server_number = len(channel["servers"]) + 1
             server_key = f"server {server_number}"
@@ -327,25 +442,33 @@ def build_json_playlist(live: list[Entry]) -> dict:
 
     return {
         "channels": [
-            channels[channel_name]
-            for channel_name in channel_order
+            channels[name]
+            for name in channel_order
         ]
     }
 
 
+# --------------------------------------------------
+# MAIN
+# --------------------------------------------------
+
 def main() -> int:
+
     config = json.loads(
         CONFIG_PATH.read_text(encoding="utf-8")
     )
 
     sources = config["sources"]
+
     timeout = int(
         config.get("request_timeout_seconds", 12)
     )
+
     retries = max(
         1,
         int(config.get("check_retries", 2))
     )
+
     workers = max(
         1,
         int(config.get("max_workers", 20))
@@ -353,6 +476,7 @@ def main() -> int:
 
     all_entries: list[Entry] = []
 
+    # Fetch all sources.
     for source in sources:
         try:
             found = parse_playlist(
@@ -380,20 +504,22 @@ def main() -> int:
 
     if not all_entries:
         print(
-            "ERROR: No Bangla entries found; refusing to overwrite output.",
+            "ERROR: No Bangla entries found; "
+            "refusing to overwrite output.",
             file=sys.stderr
         )
         return 1
 
-    # Deduplicate exact stream URLs, preserving first source metadata.
-    unique: dict[str, Entry] = {}
+    # Deduplicate exact stream URLs.
+    unique = {}
 
     for entry in all_entries:
         unique.setdefault(entry.url.strip(), entry)
 
     entries = list(unique.values())
 
-    live_urls: set[str] = set()
+    # Check all streams.
+    live_urls = set()
     dead = 0
 
     with concurrent.futures.ThreadPoolExecutor(
@@ -429,18 +555,26 @@ def main() -> int:
                     f"DEAD | {entry.name} | {reason}"
                 )
 
+    # Keep only live streams.
     live = [
         entry for entry in entries
         if entry.url in live_urls
     ]
 
-    # ------------------------------------------
-    # 1. Build the existing M3U playlist.
-    # ------------------------------------------
+    # --------------------------------------------------
+    # M3U: SORT BY CATEGORY
+    # --------------------------------------------------
+
+    # Python's stable sort preserves the original order
+    # of channels within each category.
+    m3u_live = sorted(
+        live,
+        key=m3u_category
+    )
 
     output_lines = ["#EXTM3U"]
 
-    for entry in live:
+    for entry in m3u_live:
         output_lines.extend(entry.lines)
 
     output_path = ROOT / config.get(
@@ -453,9 +587,9 @@ def main() -> int:
         encoding="utf-8"
     )
 
-    # ------------------------------------------
-    # 2. Build the additional JSON playlist.
-    # ------------------------------------------
+    # --------------------------------------------------
+    # JSON: ORIGINAL GROUPING ORDER, NO CATEGORY SORT
+    # --------------------------------------------------
 
     json_data = build_json_playlist(live)
 
@@ -473,9 +607,9 @@ def main() -> int:
         encoding="utf-8"
     )
 
-    # ------------------------------------------
-    # Summary
-    # ------------------------------------------
+    # --------------------------------------------------
+    # SUMMARY
+    # --------------------------------------------------
 
     print("\n========== SUMMARY ==========")
     print(f"Sources: {len(sources)}")
