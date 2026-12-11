@@ -1,6 +1,5 @@
 
 #!/usr/bin/env python3
-"""Build live-only Bengali IPTV playlists in M3U and JSON formats."""
 
 from __future__ import annotations
 
@@ -9,42 +8,61 @@ import json
 import re
 import sys
 import time
+
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
+
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.json"
+
 USER_AGENT = "Mozilla/5.0 (compatible; BanglaIPTVMonitor/1.0)"
 
+
+# ==================================================
+# BANGLA CHANNEL FILTER
+# ==================================================
+
 KNOWN_BANGLA_NAMES = {
-    "akash bangla", "amar bangla", "ananda tv", "ananda kolkata",
-    "akhon kolkata", "aakash aath", "abp ananda", "calcutta news",
-    "channel 10", "chitram tv", "dhoom music", "enter10 bangla",
-    "ekushey tv", "etv bangla", "kolkata tv", "news18 bangla",
-    "r plus", "r bangla", "rupashi bangla", "sangeet bangla",
-    "sonar bangla", "star jalsha", "sun bangla", "zee bangla",
-    "zee bangla cinema", "amar digital tv", "asian tv", "atn bangla",
-    "bangla tv", "bangla vision", "banglavision", "bijoy tv",
-    "boishakhi tv", "btv", "channel i", "channel 24", "channel 9",
-    "deepto tv", "desh tv", "deshe bideshe", "ekattor tv",
-    "gaan bangla", "independent tv", "jamuna tv", "maasranga",
-    "maasranga tv", "my tv", "ntv", "rtv", "somoy tv", "t sports",
-    "t-sports", "music bangla", "biswa bangla 24",
+    "akash bangla", "amar bangla", "ananda tv",
+    "ananda kolkata", "akhon kolkata", "aakash aath",
+    "abp ananda", "calcutta news", "channel 10",
+    "chitram tv", "dhoom music", "enter10 bangla",
+    "ekushey tv", "etv bangla", "kolkata tv",
+    "news18 bangla", "r plus", "r bangla",
+    "rupashi bangla", "sangeet bangla", "sonar bangla",
+    "star jalsha", "sun bangla", "zee bangla",
+    "zee bangla cinema", "amar digital tv", "asian tv",
+    "atn bangla", "bangla tv", "bangla vision",
+    "banglavision", "bijoy tv", "boishakhi tv",
+    "btv", "channel i", "channel 24", "channel 9",
+    "deepto tv", "desh tv", "deshe bideshe",
+    "ekattor tv", "gaan bangla", "independent tv",
+    "jamuna tv", "maasranga", "maasranga tv",
+    "my tv", "ntv", "rtv", "somoy tv",
+    "t sports", "t-sports", "music bangla",
+    "biswa bangla 24",
 }
 
 BANGLA_GROUP_WORDS = (
-    "bangla", "bengali", "bangladesh", "west bengal", "kolkata"
+    "bangla",
+    "bengali",
+    "bangladesh",
+    "west bengal",
+    "kolkata",
 )
 
-BANGLA_LANGUAGE_VALUES = {"ben", "bn", "beng", "bengali", "bangla"}
+BANGLA_LANGUAGE_VALUES = {
+    "ben", "bn", "beng", "bengali", "bangla"
+}
 
 
-# --------------------------------------------------
-# CHANNEL CATEGORY LISTS
-# --------------------------------------------------
+# ==================================================
+# CHANNEL CATEGORY ORDER
+# ==================================================
 
 BD_NEWS = {
     "somoy tv",
@@ -110,16 +128,24 @@ KOLKATA_CHANNELS = {
     "chitram tv",
     "dhoom music",
     "akhon kolkata",
+    "akash bangla",
 }
 
 
+# ==================================================
+# NAME NORMALIZATION
+# ==================================================
+
 def normalize_name(name: str) -> str:
+    """
+    Case-insensitive comparison.
+    Multiple spaces are treated as one space.
+    """
+
     return " ".join(name.casefold().split())
 
 
 def m3u_category(entry) -> int:
-    """Return sorting priority for M3U channels."""
-
     name = normalize_name(entry.name)
 
     if name in BD_NEWS:
@@ -137,6 +163,10 @@ def m3u_category(entry) -> int:
     return 4
 
 
+# ==================================================
+# PLAYLIST ENTRY
+# ==================================================
+
 @dataclass
 class Entry:
     lines: list[str]
@@ -146,10 +176,10 @@ class Entry:
 
     @property
     def name(self) -> str:
-        return (
-            self.info.rsplit(",", 1)[-1].strip()
-            if "," in self.info else ""
-        )
+        if "," in self.info:
+            return self.info.rsplit(",", 1)[-1].strip()
+
+        return ""
 
     def metadata(self, key: str) -> str:
         match = re.search(
@@ -157,14 +187,16 @@ class Entry:
             self.info,
             re.I
         )
+
         return match.group(1).strip() if match else ""
 
 
-# --------------------------------------------------
-# FETCH AND PARSE PLAYLISTS
-# --------------------------------------------------
+# ==================================================
+# FETCH PLAYLIST
+# ==================================================
 
 def fetch_text(url: str, timeout: int) -> str:
+
     req = Request(
         url,
         headers={
@@ -174,52 +206,79 @@ def fetch_text(url: str, timeout: int) -> str:
     )
 
     with urlopen(req, timeout=timeout) as response:
+
         data = response.read(15 * 1024 * 1024)
+
         charset = response.headers.get_content_charset() or "utf-8"
+
         return data.decode(charset, errors="replace")
 
 
+# ==================================================
+# PARSE M3U
+# ==================================================
+
 def parse_playlist(text: str, source: str) -> list[Entry]:
+
     lines = [
         line.strip()
         for line in text.replace("\ufeff", "").splitlines()
     ]
 
     entries = []
+
     current = []
     info = ""
 
     for line in lines:
+
         if not line:
             continue
 
         if line.startswith("#EXTINF:"):
+
             current = [line]
             info = line
 
         elif current:
+
             if line.startswith("#"):
+
                 current.append(line)
+
             else:
+
                 current.append(line)
+
                 entries.append(
-                    Entry(current[:], info, line, source)
+                    Entry(
+                        current[:],
+                        info,
+                        line,
+                        source
+                    )
                 )
+
                 current = []
                 info = ""
 
     return entries
 
 
-# --------------------------------------------------
-# BANGLA CHANNEL FILTER
-# --------------------------------------------------
+# ==================================================
+# BANGLA FILTER
+# ==================================================
 
 def is_bangla(entry: Entry) -> bool:
+
     name = entry.name.casefold()
+
     group = entry.metadata("group-title").casefold()
+
     language = entry.metadata("tvg-language").casefold()
+
     country = entry.metadata("tvg-country").casefold()
+
     tvg_id = entry.metadata("tvg-id").casefold()
 
     if language in BANGLA_LANGUAGE_VALUES:
@@ -245,30 +304,39 @@ def is_bangla(entry: Entry) -> bool:
     )
 
 
-# --------------------------------------------------
+# ==================================================
 # STREAM HEADERS
-# --------------------------------------------------
+# ==================================================
 
 def headers_for(entry: Entry) -> dict[str, str]:
+
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "*/*"
     }
 
     for line in entry.lines:
+
         low = line.casefold()
 
         if low.startswith("#extvlcopt:http-referrer="):
+
             headers["Referer"] = line.split("=", 1)[1].strip()
 
         elif low.startswith("#extvlcopt:http-origin="):
+
             headers["Origin"] = line.split("=", 1)[1].strip()
 
         elif low.startswith("#extvlcopt:http-user-agent="):
+
             headers["User-Agent"] = line.split("=", 1)[1].strip()
 
     return headers
 
+
+# ==================================================
+# READ URL
+# ==================================================
 
 def read_url(
     url: str,
@@ -276,16 +344,19 @@ def read_url(
     timeout: int,
     limit: int = 512 * 1024
 ):
+
     req = Request(url, headers=headers)
 
     with urlopen(req, timeout=timeout) as response:
+
         data = response.read(limit)
+
         return response.geturl(), data
 
 
-# --------------------------------------------------
-# HLS STREAM CHECK
-# --------------------------------------------------
+# ==================================================
+# HLS CHECK
+# ==================================================
 
 def probe_hls(
     url: str,
@@ -294,7 +365,11 @@ def probe_hls(
     depth: int = 0
 ) -> bool:
 
-    final_url, data = read_url(url, headers, timeout)
+    final_url, data = read_url(
+        url,
+        headers,
+        timeout
+    )
 
     sample = data.decode(
         "utf-8",
@@ -302,6 +377,7 @@ def probe_hls(
     ).lstrip("\ufeff \r\n")
 
     if sample.startswith("#EXTM3U"):
+
         lines = [
             x.strip()
             for x in sample.splitlines()
@@ -309,14 +385,18 @@ def probe_hls(
         ]
 
         # Master playlist: follow first variant.
+
         target = None
 
         for index, line in enumerate(lines[:-1]):
+
             if line.startswith("#EXT-X-STREAM-INF:"):
+
                 target = lines[index + 1]
                 break
 
         if target and depth < 2:
+
             return probe_hls(
                 urljoin(final_url, target),
                 headers,
@@ -325,6 +405,7 @@ def probe_hls(
             )
 
         # Media playlist: verify an actual segment.
+
         segment = next(
             (
                 x for x in lines
@@ -349,9 +430,9 @@ def probe_hls(
     return len(data) > 0
 
 
-# --------------------------------------------------
-# CHECK STREAM
-# --------------------------------------------------
+# ==================================================
+# CHECK ONE STREAM
+# ==================================================
 
 def check_entry(
     entry: Entry,
@@ -360,25 +441,32 @@ def check_entry(
 ) -> tuple[bool, str]:
 
     headers = headers_for(entry)
+
     last_error = ""
 
     for attempt in range(retries):
+
         try:
+
             path = urlsplit(entry.url).path.casefold()
 
             if ".m3u8" in path or path.endswith(".m3u"):
+
                 ok = probe_hls(
                     entry.url,
                     headers,
                     timeout
                 )
+
             else:
+
                 _, data = read_url(
                     entry.url,
                     headers,
                     timeout,
                     64 * 1024
                 )
+
                 ok = len(data) > 0
 
             if ok:
@@ -393,6 +481,7 @@ def check_entry(
             OSError,
             ValueError
         ) as exc:
+
             last_error = str(exc)
 
         if attempt + 1 < retries:
@@ -401,19 +490,24 @@ def check_entry(
     return False, last_error
 
 
-# --------------------------------------------------
-# BUILD JSON PLAYLIST
-# --------------------------------------------------
+# ==================================================
+# BUILD JSON
+# ==================================================
 
 def build_json_playlist(live: list[Entry]) -> dict:
+
     channels = {}
+
     channel_order = []
 
     for entry in live:
+
         name = entry.name.strip() or "Unknown Channel"
+
         normalized_name = normalize_name(name)
 
         if normalized_name not in channels:
+
             channels[normalized_name] = {
                 "name": name,
                 "logo": entry.metadata("tvg-logo"),
@@ -426,6 +520,8 @@ def build_json_playlist(live: list[Entry]) -> dict:
 
         channel = channels[normalized_name]
 
+        # Fill missing metadata from another source.
+
         if not channel["logo"]:
             channel["logo"] = entry.metadata("tvg-logo")
 
@@ -435,9 +531,14 @@ def build_json_playlist(live: list[Entry]) -> dict:
         if not channel["tvg_id"]:
             channel["tvg_id"] = entry.metadata("tvg-id")
 
+        # Keep every unique live server.
+
         if entry.url not in channel["servers"].values():
+
             server_number = len(channel["servers"]) + 1
+
             server_key = f"server {server_number}"
+
             channel["servers"][server_key] = entry.url
 
     return {
@@ -448,9 +549,40 @@ def build_json_playlist(live: list[Entry]) -> dict:
     }
 
 
-# --------------------------------------------------
+# ==================================================
+# BUILD M3U
+# ==================================================
+
+def build_m3u(live: list[Entry]) -> list[Entry]:
+
+    # One live URL per normalized channel name.
+    # The first available live server is selected.
+
+    unique_channels = {}
+
+    for entry in live:
+
+        normalized_name = normalize_name(entry.name)
+
+        if not normalized_name:
+            normalized_name = "unknown channel"
+
+        if normalized_name not in unique_channels:
+
+            unique_channels[normalized_name] = entry
+
+    # Sort by category.
+    # Stable sort preserves original order inside categories.
+
+    return sorted(
+        unique_channels.values(),
+        key=m3u_category
+    )
+
+
+# ==================================================
 # MAIN
-# --------------------------------------------------
+# ==================================================
 
 def main() -> int:
 
@@ -476,9 +608,14 @@ def main() -> int:
 
     all_entries: list[Entry] = []
 
-    # Fetch all sources.
+    # ----------------------------------------------
+    # FETCH ALL SOURCES
+    # ----------------------------------------------
+
     for source in sources:
+
         try:
+
             found = parse_playlist(
                 fetch_text(source, timeout),
                 source
@@ -497,29 +634,43 @@ def main() -> int:
             )
 
         except Exception as exc:
+
             print(
                 f"WARNING: Could not fetch source {source}: {exc}",
                 file=sys.stderr
             )
 
     if not all_entries:
+
         print(
             "ERROR: No Bangla entries found; "
             "refusing to overwrite output.",
             file=sys.stderr
         )
+
         return 1
 
-    # Deduplicate exact stream URLs.
-    unique = {}
+    # ----------------------------------------------
+    # REMOVE DUPLICATE URLS
+    # ----------------------------------------------
+
+    unique_urls = {}
 
     for entry in all_entries:
-        unique.setdefault(entry.url.strip(), entry)
 
-    entries = list(unique.values())
+        unique_urls.setdefault(
+            entry.url.strip(),
+            entry
+        )
 
-    # Check all streams.
+    entries = list(unique_urls.values())
+
+    # ----------------------------------------------
+    # CHECK ALL STREAMS
+    # ----------------------------------------------
+
     live_urls = set()
+
     dead = 0
 
     with concurrent.futures.ThreadPoolExecutor(
@@ -537,44 +688,52 @@ def main() -> int:
         }
 
         for future in concurrent.futures.as_completed(futures):
+
             entry = futures[future]
 
             try:
+
                 ok, reason = future.result()
+
             except Exception as exc:
+
                 ok, reason = False, str(exc)
 
             if ok:
+
                 live_urls.add(entry.url)
+
                 print(
                     f"LIVE | {entry.name} | {entry.url}"
                 )
+
             else:
+
                 dead += 1
+
                 print(
                     f"DEAD | {entry.name} | {reason}"
                 )
 
-    # Keep only live streams.
+    # ----------------------------------------------
+    # KEEP LIVE ENTRIES
+    # ----------------------------------------------
+
     live = [
         entry for entry in entries
         if entry.url in live_urls
     ]
 
-    # --------------------------------------------------
-    # M3U: SORT BY CATEGORY
-    # --------------------------------------------------
+    # ----------------------------------------------
+    # M3U: ONE CHANNEL = ONE ENTRY
+    # ----------------------------------------------
 
-    # Python's stable sort preserves the original order
-    # of channels within each category.
-    m3u_live = sorted(
-        live,
-        key=m3u_category
-    )
+    m3u_entries = build_m3u(live)
 
     output_lines = ["#EXTM3U"]
 
-    for entry in m3u_live:
+    for entry in m3u_entries:
+
         output_lines.extend(entry.lines)
 
     output_path = ROOT / config.get(
@@ -587,9 +746,9 @@ def main() -> int:
         encoding="utf-8"
     )
 
-    # --------------------------------------------------
-    # JSON: ORIGINAL GROUPING ORDER, NO CATEGORY SORT
-    # --------------------------------------------------
+    # ----------------------------------------------
+    # JSON: KEEP ALL LIVE SERVERS
+    # ----------------------------------------------
 
     json_data = build_json_playlist(live)
 
@@ -607,19 +766,23 @@ def main() -> int:
         encoding="utf-8"
     )
 
-    # --------------------------------------------------
+    # ----------------------------------------------
     # SUMMARY
-    # --------------------------------------------------
+    # ----------------------------------------------
 
     print("\n========== SUMMARY ==========")
+
     print(f"Sources: {len(sources)}")
     print(f"Bangla candidates: {len(all_entries)}")
-    print(f"Unique streams checked: {len(entries)}")
-    print(f"Live: {len(live)}")
-    print(f"Dead: {dead}")
+    print(f"Unique URLs checked: {len(entries)}")
+    print(f"Live URLs: {len(live)}")
+    print(f"Dead URLs: {dead}")
+
+    print(f"M3U unique channels: {len(m3u_entries)}")
+    print(f"JSON channels: {len(json_data['channels'])}")
+
     print(f"M3U Output: {output_path}")
     print(f"JSON Output: {json_output_path}")
-    print(f"JSON Channels: {len(json_data['channels'])}")
 
     return 0
 
