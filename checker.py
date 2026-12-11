@@ -655,7 +655,7 @@ def check_entry(
 
 
 # ==================================================
-# BUILD JSON  (unchanged: keeps all live servers)
+# BUILD JSON  (keeps all live servers, same channel order as M3U)
 # ==================================================
 
 def build_json_playlist(live: list[Entry]) -> dict:
@@ -663,6 +663,8 @@ def build_json_playlist(live: list[Entry]) -> dict:
     channels = {}
 
     channel_order = []
+
+    first_entry = {}
 
     for entry in live:
 
@@ -681,6 +683,8 @@ def build_json_playlist(live: list[Entry]) -> dict:
             }
 
             channel_order.append(normalized_name)
+
+            first_entry[normalized_name] = entry
 
         channel = channels[normalized_name]
 
@@ -704,6 +708,11 @@ def build_json_playlist(live: list[Entry]) -> dict:
             server_key = f"server {server_number}"
 
             channel["servers"][server_key] = entry.url
+
+    # Same order as the M3U: Bangladeshi -> Indian Bangla -> Sports -> others.
+    # Stable sort keeps original order inside the same rank.
+
+    channel_order.sort(key=lambda n: m3u_rank(first_entry[n]))
 
     return {
         "channels": [
@@ -911,7 +920,7 @@ def main() -> int:
     )
 
     # ----------------------------------------------
-    # JSON: KEEP ALL LIVE SERVERS (unchanged)
+    # JSON: KEEP ALL LIVE SERVERS, SAME CHANNEL ORDER AS M3U
     # ----------------------------------------------
 
     json_data = build_json_playlist(live)
