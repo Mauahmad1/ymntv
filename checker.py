@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 from __future__ import annotations
@@ -61,75 +60,206 @@ BANGLA_LANGUAGE_VALUES = {
 
 
 # ==================================================
-# CHANNEL CATEGORY ORDER
+# M3U CHANNEL ORDER
 # ==================================================
+#
+# Final M3U order:
+#
+#   1. Bangladeshi channels   (in the order written below)
+#   2. Indian Bangla channels (in the order written below)
+#   3. Sports channels        (in the order written below)
+#   4. Everything else        (original playlist order)
+#
+# Names are matched case-insensitively with extra spaces ignored.
+# Add or remove names freely; the position in each list is the
+# position in the output file.
+#
+# JSON output is NOT affected by this ordering.
 
-BD_NEWS = {
-    "somoy tv",
-    "jamuna tv",
-    "ekattor tv",
-    "channel 24",
-    "independent tv",
-    "ntv news",
-    "desh tv",
-    "channel 9",
+BANGLADESHI_ORDER = [
+
+    # ---- Entertainment / General ----
     "asian tv",
-    "atn news",
-    "news24",
-    "bangla vision news",
-}
-
-BD_ENTERTAINMENT = {
-    "channel i",
-    "rtv",
-    "ntv",
-    "maasranga",
-    "maasranga tv",
-    "deepto tv",
-    "bangla tv",
-    "bangla vision",
-    "banglavision",
     "atn bangla",
-    "boishakhi tv",
+    "bangla tv",
     "bijoy tv",
-    "gaan bangla",
-    "amar digital tv",
+    "btv national",
+    "channel 9",
+    "channel 9 hd",
+    "channel i",
+    "channel s",
+    "desh tv",
+    "deshi tv",
+    "doyel tv",
+    "duronto tv",
+    "drama 24",
+    "g series drama",
+    "global tv",
+    "global tv hd",
+    "g tv",
+    "gtv hd",
+    "independent tv",
+    "ja tv",
+    "jtv bangla",
+    "jtv classic",
+    "maasranga tv",
+    "mohona tv",
+    "me tv",
     "my tv",
-    "btv",
-    "ekushey tv",
-    "music bangla",
-    "sonar bangla",
-}
-
-BD_SPORTS = {
-    "t sports",
-    "t-sports",
-    "gazi tv",
-    "gazi television",
-}
-
-KOLKATA_CHANNELS = {
-    "star jalsha",
-    "zee bangla",
-    "zee bangla cinema",
-    "abp ananda",
-    "kolkata tv",
-    "news18 bangla",
-    "r plus",
-    "r bangla",
-    "rupashi bangla",
-    "aakash aath",
+    "my tv hd",
+    "nan tv",
+    "nexus tv",
+    "ntv",
+    "rtv",
+    "sa tv",
+    "srk",
+    "srk tv",
+    "time television",
+    "thikana",
+    "thikana tv",
+    "vision 24",
+    "amar digital tv",
+    "ayna tv",
+    "boishakhi tv",
+    "rajdhani tv",
+    "rana cable tv",
+    "rana cables",
+    "b prime bangla",
+    "matribhumi tv",
+    "probashi tv",
+    "desh bangla tv",
     "ananda tv",
-    "ananda kolkata",
-    "calcutta news",
-    "sangeet bangla",
-    "sun bangla",
-    "enter10 bangla",
-    "chitram tv",
-    "dhoom music",
+    "ananda tv hd",
+    "movie bangla",
+    "movie bangla tv",
+    "travel xp bangla",
+
+    # ---- Music ----
+    "music bangla",
+    "rana cable music",
+
+    # ---- News ----
+    "somoy tv",
+    "somoy news",
+    "ekattor tv",
+    "jamuna tv",
+    "channel 1",
+    "dbc news",
+    "ekhon tv",
+    "jago news 24",
+    "news 21 bangla",
+    "news 21 bangla tv",
+    "news 24",
+    "banglar kontho 24",
+    "deepto tv",
+    "ekushey tv",
+    "ekushey tv (480p)",
+
+    # ---- Religious ----
+    "deen tv bangla",
+    "islamic tv",
+    "madani channel bangla",
+    "peace tv bangla",
+    "islam channel bangla",
+    "iqra bangla",
+    "deen tv",
+
+    # ---- Bangladeshi channels abroad ----
+    "atv usa",
+    "community tv",
+    "cbn tv usa",
+    "dtv usa",
+    "tbn 24 usa",
+    "nrb tv",
+    "nrb hd tv",
+    "ntv tv uk",
+    "ntv europe",
+    "atn bangla uk",
+    "channel s uk",
+    "channel europe",
+    "shikor tv canada",
+    "deshe bideshe",
+]
+
+INDIAN_BANGLA_ORDER = [
+
+    # ---- Entertainment / General ----
+    "star jalsha",
+    "star jalsha hd",
+    "zee bangla",
+    "zee bangla hd",
+    "colors bangla hd",
+    "colors bangla cinema",
+    "sun bangla hd",
+    "sony aath",
+    "sony aath hd",
+    "enter 10 bangla",
+    "enter10 bangla hd",
+    "enterr10 bangla",
+    "aakaash aath",
+    "sananda",
+    "sananda tv",
+    "sananda bangladesh",
+    "prime tv",
+    "sristi tv",
+    "mon bangla",
+    "ruposhi bangla",
+    "rongeen tv",
+    "r plus gold",
+    "khushboo bangla",
+    "orange bangla tv",
+    "nk tv bangla",
+    "tara tv",
+    "u bangla",
+    "friends tv",
+    "jankhar tv",
+    "snb cinema",
+    "zb cinema",
+    "cine jomjomat",
+    "salam bangla",
+    "amar bangla digital",
+    "balurghat tv",
+    "bangla+ hd",
+    "bhi channel",
+    "dd bangla",
+    "dd tripura",
     "akhon kolkata",
-    "akash bangla",
-}
+    "kolkata tv",
+
+    # ---- Music ----
+    "dhoom music",
+    "dhoom music bangla",
+    "sangeet bangla",
+    "sonar bangla",
+    "zb music",
+
+    # ---- News ----
+    "abp ananda",
+    "news18 bangla",
+    "zee 24 ghanta",
+    "tv9 bangla",
+    "republic bangla",
+    "calcutta news",
+    "r plus news",
+    "high news",
+    "ak bangla 24x7",
+    "ktv bangla",
+    "ananda barta",
+    "onkar news",
+    "rctv sangbad",
+    "zillar barta",
+]
+
+SPORTS_ORDER = [
+    "t sports hd",
+    "t sports 7",
+]
+
+# Tier numbers (lower = earlier in the M3U file).
+TIER_BANGLADESHI = 0
+TIER_INDIAN_BANGLA = 1
+TIER_SPORTS = 2
+TIER_OTHER = 3
 
 
 # ==================================================
@@ -145,22 +275,56 @@ def normalize_name(name: str) -> str:
     return " ".join(name.casefold().split())
 
 
-def m3u_category(entry) -> int:
+def _build_rank_table() -> dict[str, tuple[int, int]]:
+
+    table: dict[str, tuple[int, int]] = {}
+
+    for tier, names in (
+        (TIER_BANGLADESHI, BANGLADESHI_ORDER),
+        (TIER_INDIAN_BANGLA, INDIAN_BANGLA_ORDER),
+        (TIER_SPORTS, SPORTS_ORDER),
+    ):
+
+        for position, name in enumerate(names):
+
+            # If a name is listed twice, the earliest tier/position wins.
+            table.setdefault(
+                normalize_name(name),
+                (tier, position)
+            )
+
+    return table
+
+
+RANK_TABLE = _build_rank_table()
+
+
+def m3u_rank(entry) -> tuple[int, int]:
+    """
+    Sort key for the M3U file: (tier, position inside tier).
+    Python's sort is stable, so channels that share a rank
+    (for example everything in "other") keep their original order.
+    """
+
     name = normalize_name(entry.name)
 
-    if name in BD_NEWS:
-        return 0
+    # Exact name match.
+    if name in RANK_TABLE:
+        return RANK_TABLE[name]
 
-    if name in BD_ENTERTAINMENT:
-        return 1
+    # T Sports duplicates in the source playlist carry junk suffixes
+    # like "T Sports HD (5) (5) (5)"; treat them as plain T Sports HD.
+    if name.startswith("t sports hd"):
+        return RANK_TABLE["t sports hd"]
 
-    if name in BD_SPORTS:
-        return 2
+    # Any other channel in a sports group goes after the named sports
+    # channels, but still before "other".
+    group = entry.metadata("group-title").casefold()
 
-    if name in KOLKATA_CHANNELS:
-        return 3
+    if "sport" in group:
+        return (TIER_SPORTS, len(SPORTS_ORDER))
 
-    return 4
+    return (TIER_OTHER, 0)
 
 
 # ==================================================
@@ -491,7 +655,7 @@ def check_entry(
 
 
 # ==================================================
-# BUILD JSON
+# BUILD JSON  (unchanged: keeps all live servers)
 # ==================================================
 
 def build_json_playlist(live: list[Entry]) -> dict:
@@ -571,12 +735,12 @@ def build_m3u(live: list[Entry]) -> list[Entry]:
 
             unique_channels[normalized_name] = entry
 
-    # Sort by category.
-    # Stable sort preserves original order inside categories.
+    # Order: Bangladeshi -> Indian Bangla -> Sports -> everything else.
+    # Stable sort keeps the original order for unranked channels.
 
     return sorted(
         unique_channels.values(),
-        key=m3u_category
+        key=m3u_rank
     )
 
 
@@ -725,7 +889,7 @@ def main() -> int:
     ]
 
     # ----------------------------------------------
-    # M3U: ONE CHANNEL = ONE ENTRY
+    # M3U: ONE CHANNEL = ONE ENTRY, CUSTOM ORDER
     # ----------------------------------------------
 
     m3u_entries = build_m3u(live)
@@ -747,7 +911,7 @@ def main() -> int:
     )
 
     # ----------------------------------------------
-    # JSON: KEEP ALL LIVE SERVERS
+    # JSON: KEEP ALL LIVE SERVERS (unchanged)
     # ----------------------------------------------
 
     json_data = build_json_playlist(live)
@@ -770,6 +934,11 @@ def main() -> int:
     # SUMMARY
     # ----------------------------------------------
 
+    tier_counts = [0, 0, 0, 0]
+
+    for entry in m3u_entries:
+        tier_counts[m3u_rank(entry)[0]] += 1
+
     print("\n========== SUMMARY ==========")
 
     print(f"Sources: {len(sources)}")
@@ -779,6 +948,10 @@ def main() -> int:
     print(f"Dead URLs: {dead}")
 
     print(f"M3U unique channels: {len(m3u_entries)}")
+    print(f"  Bangladeshi:   {tier_counts[TIER_BANGLADESHI]}")
+    print(f"  Indian Bangla: {tier_counts[TIER_INDIAN_BANGLA]}")
+    print(f"  Sports:        {tier_counts[TIER_SPORTS]}")
+    print(f"  Other:         {tier_counts[TIER_OTHER]}")
     print(f"JSON channels: {len(json_data['channels'])}")
 
     print(f"M3U Output: {output_path}")
