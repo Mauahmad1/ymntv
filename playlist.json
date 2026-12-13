@@ -58,15 +58,6 @@
       }
     },
     {
-      "name": "Channel 9 HD",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/channel_9_hd.svg",
-      "group": "Bangla",
-      "tvg_id": "CHANNEL9.bd",
-      "servers": {
-        "server 1": "https://tvsen6.aynaott.com/kajlsd57jnzxyo/index.m3u8"
-      }
-    },
-    {
       "name": "Channel I",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/channel-i.png",
       "group": "Bangladesh",
@@ -79,14 +70,15 @@
     },
     {
       "name": "Channel S",
-      "logo": "https://s3.aynaott.com/storage/342b1a51814ed9946fe36ac4999d82a2",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/channel_s.png",
       "group": "Bangla",
-      "tvg_id": "4ad49dd5-0c57-4f51-b397-ffae807f008b",
+      "tvg_id": "ChannelS.bd",
       "servers": {
-        "server 1": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8",
-        "server 2": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8",
-        "server 3": "https://app.ncare.live/live-orgin/channels.stream/playlist.m3u8",
-        "server 4": "https://iptvlive.ahmed-bd-org.workers.dev/channel-s-1/index.m3u8"
+        "server 1": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/channels.stream/index.m3u8",
+        "server 2": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8",
+        "server 3": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8",
+        "server 4": "https://app.ncare.live/live-orgin/channels.stream/playlist.m3u8",
+        "server 5": "https://iptvlive.ahmed-bd-org.workers.dev/channel-s-1/index.m3u8"
       }
     },
     {
@@ -241,13 +233,14 @@
       }
     },
     {
-      "name": "ME TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/me-tv.png",
-      "group": "Bangladesh",
-      "tvg_id": "METV.bd",
+      "name": "Me TV",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/me_tv.png",
+      "group": "Bangla",
+      "tvg_id": "Metv",
       "servers": {
-        "server 1": "https://iptvbd.live/metv1080/1080.m3u8",
-        "server 2": "https://iptvlive.ahmed-bd-org.workers.dev/me-tv-1/index.m3u8"
+        "server 1": "http://103.175.242.10:8080/metv/index.m3u8",
+        "server 2": "https://iptvbd.live/metv1080/1080.m3u8",
+        "server 3": "https://iptvlive.ahmed-bd-org.workers.dev/me-tv-1/index.m3u8"
       }
     },
     {
@@ -295,10 +288,9 @@
       "tvg_id": "rtv.bd",
       "servers": {
         "server 1": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
-        "server 2": "https://j6nfugukcl.gpcdn.net/tile_6/master.m3u8",
-        "server 3": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
-        "server 4": "https://tvsen5.aynaott.com/ba47dHpDk3Se/index.m3u8",
-        "server 5": "https://tvsen6.aynaott.com/rtv/index.m3u8"
+        "server 2": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
+        "server 3": "https://tvsen5.aynaott.com/ba47dHpDk3Se/index.m3u8",
+        "server 4": "https://tvsen6.aynaott.com/rtv/index.m3u8"
       }
     },
     {
@@ -436,15 +428,6 @@
       "servers": {
         "server 1": "http://158.69.24.53:8080/probashi_tv/tracks-v1a1/mono.m3u8",
         "server 2": "http://158.69.24.53:8080/probashi_tv/index.m3u8"
-      }
-    },
-    {
-      "name": "Desh Bangla TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/desh-bangla-tv.png",
-      "group": "Bangladesh",
-      "tvg_id": "DeshBanglaTV.bd@SD",
-      "servers": {
-        "server 1": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/deshbanglatv.stream/tracks-v1a1/mono.m3u8"
       }
     },
     {
@@ -610,14 +593,12 @@
     },
     {
       "name": "Deepto TV",
-      "logo": "https://s3.aynaott.com/storage/76717b7a598a30815a1bdb16ecd3af6c",
-      "group": "Bangla",
-      "tvg_id": "0be12af9-e713-4c65-b4ed-b735793a0418",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/deepto-tv.png",
+      "group": "Bangladesh",
+      "tvg_id": "DeeptoTV.bd",
       "servers": {
-        "server 1": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8?e=1784102563&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=89a6bfdee0a7ecb358080b2c44f18b41",
-        "server 2": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
-        "server 3": "https://nkafmbewiff.gpcdn.net/tile_6/master.m3u8",
-        "server 4": "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8"
+        "server 1": "https://byphdgllyk.gpcdn.net/hls/deeptotv/index.m3u8",
+        "server 2": "https://nkafmbewiff.gpcdn.net/tile_6/master.m3u8"
       }
     },
     {
@@ -2003,15 +1984,6 @@
       "tvg_id": "SafeerTV.uk",
       "servers": {
         "server 1": "https://cdn3.wowza.com/1/YStGZlJRdktzZkdK/VXROZWNW/hls/live/playlist.m3u8"
-      }
-    },
-    {
-      "name": "Disney Channel Hindi",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/disney_channel_hindi.png",
-      "group": "Kids",
-      "tvg_id": "DisneyChannel.in@SD",
-      "servers": {
-        "server 1": "http://vca.easy747.com:80/live/0578694/1295K6K/117791.ts"
       }
     },
     {
