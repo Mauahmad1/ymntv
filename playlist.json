@@ -389,6 +389,15 @@
       }
     },
     {
+      "name": "Boishakhi TV",
+      "logo": "",
+      "group": "Unknown",
+      "tvg_id": "",
+      "servers": {
+        "server 1": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8"
+      }
+    },
+    {
       "name": "Rajdhani TV",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/rajdhani_tv.png",
       "group": "Bangla",
@@ -1064,8 +1073,7 @@
         "server 2": "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8",
         "server 3": "https://mumbai-edge.smartplaytv.in/RongeenTV/index.m3u8",
         "server 4": "https://mumt05.tangotv.in/87NeALx2RONGEENTV/index.m3u8",
-        "server 5": "https://stream.ottlive.co.in/rongeentv/index.m3u8",
-        "server 6": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
+        "server 5": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
       }
     },
     {
@@ -1145,15 +1153,6 @@
       "tvg_id": "JankharTV.in",
       "servers": {
         "server 1": "https://dbcanada.sonarbanglatv.com/jhankartv/jtv/index.m3u8"
-      }
-    },
-    {
-      "name": "SNB Cinema",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/snb_cinema.png",
-      "group": "Bangla",
-      "tvg_id": "SNBCinema.in",
-      "servers": {
-        "server 1": "http://103.182.83.246/hls/snbcinema.m3u8"
       }
     },
     {
@@ -2089,6 +2088,15 @@
       }
     },
     {
+      "name": "Disney Channel Hindi",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/disney_channel_hindi.png",
+      "group": "Kids",
+      "tvg_id": "DisneyChannel.in@SD",
+      "servers": {
+        "server 1": "http://vca.easy747.com:80/live/0578694/1295K6K/117791.ts"
+      }
+    },
+    {
       "name": "Qausain TV",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/qausain_tv.png",
       "group": "Kids",
@@ -2198,17 +2206,6 @@
       }
     },
     {
-      "name": "Gangaur TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/gangaur-tv.png",
-      "group": "Indian Entertainment",
-      "tvg_id": "GangaurTV.in@SD",
-      "servers": {
-        "server 1": "https://pbgangaur.wiseplayout.com/Gangaur/master.m3u8",
-        "server 2": "https://cdn.pishow.tv/ott/live/1221/master.m3u8",
-        "server 3": "https://mumt04.tangotv.in/m18aqlK4GANGAURTV/index.m3u8"
-      }
-    },
-    {
       "name": "Gaunda Punjab TV",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/gaunda-punjab-tv-720p.png",
       "group": "Indian Entertainment",
@@ -2290,6 +2287,16 @@
       "tvg_id": "StarPlus.in",
       "servers": {
         "server 1": "https://d1rc86nwwc9fag.cloudfront.net/260723/starplusuk_2500/chunks.m3u8"
+      }
+    },
+    {
+      "name": "Suriyan TV",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/suriyan-tv.png",
+      "group": "Indian Entertainment",
+      "tvg_id": "SuriyanTV.in@SD",
+      "servers": {
+        "server 1": "https://stream.ottlive.co.in/suriyantvtamil/index.m3u8",
+        "server 2": "https://hlslive.olidigital.in/suriyantv/suriyantv/index.m3u8"
       }
     },
     {
@@ -2394,6 +2401,15 @@
       }
     },
     {
+      "name": "Disney Channel",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",
+      "group": "Kids",
+      "tvg_id": "DisneyChannel.in@HD",
+      "servers": {
+        "server 1": "http://212.5.144.156:8080/disney/index.m3u8"
+      }
+    },
+    {
       "name": "Al Qamar",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/al-qamar.png",
       "group": "Religious",
@@ -2421,21 +2437,13 @@
       }
     },
     {
-      "name": "Quran TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/quran-tv.png",
+      "name": "Gangaur TV",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/gangaur-tv.png",
       "group": "Backup",
-      "tvg_id": "QuranTV.iq",
+      "tvg_id": "GangaurTV.in@SD",
       "servers": {
-        "server 1": "https://live.kwikmotion.com/sharjahtvquranlive/shqurantv.smil/playlist.m3u8"
-      }
-    },
-    {
-      "name": "Suriyan TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/suriyan-tv.png",
-      "group": "Backup",
-      "tvg_id": "SuriyanTV.in@SD",
-      "servers": {
-        "server 1": "https://hlslive.olidigital.in/suriyantv/suriyantv/index.m3u8"
+        "server 1": "https://cdn.pishow.tv/ott/live/1221/master.m3u8",
+        "server 2": "https://mumt04.tangotv.in/m18aqlK4GANGAURTV/index.m3u8"
       }
     },
     {
