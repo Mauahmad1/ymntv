@@ -164,7 +164,7 @@
     },
     {
       "name": "G TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/g-tv.png",
+      "logo": "https://raw.githubusercontent.com/Mauahmad1/ymntv/refs/heads/main/Logo_centered_in_square_frame_01256b5d.png",
       "group": "Backup",
       "tvg_id": "GaziTV.bd",
       "servers": {
@@ -175,7 +175,7 @@
     },
     {
       "name": "GTV HD",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/gtv.png",
+      "logo": "https://raw.githubusercontent.com/Mauahmad1/ymntv/refs/heads/main/Logo_centered_in_square_frame_01256b5d.png",
       "group": "Bangla",
       "tvg_id": "GTVHD.bd",
       "servers": {
