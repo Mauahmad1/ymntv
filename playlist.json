@@ -420,15 +420,6 @@
       }
     },
     {
-      "name": "Rana Cable Music",
-      "logo": "https://raw.githubusercontent.com/saemon068/iptv-auto-scraper/refs/heads/main/ranacablelgo/Picsart_26-07-03_17-41-02-882.png",
-      "group": "Bangla",
-      "tvg_id": "HKMusicTV",
-      "servers": {
-        "server 1": "https://ranacable.duckdns.org/RanaCableMusic/index.m3u8"
-      }
-    },
-    {
       "name": "Somoy News",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/bd_somoy_news.png",
       "group": "Bangla News",
@@ -480,7 +471,8 @@
       "tvg_id": "JagoNews24.bd",
       "servers": {
         "server 1": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/jagonews24.stream/playlist.m3u8",
-        "server 2": "https://app.ncare.live/live-orgin/jagonews24.stream/live-orgin/jagonews24.stream/chunks.m3u8"
+        "server 2": "https://app.ncare.live/live-orgin/jagonews24.stream/playlist.m3u8",
+        "server 3": "https://app.ncare.live/live-orgin/jagonews24.stream/live-orgin/jagonews24.stream/chunks.m3u8"
       }
     },
     {
@@ -1020,6 +1012,15 @@
       }
     },
     {
+      "name": "Bangla+ HD",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/bangla_plus_hd.png",
+      "group": "Bangla",
+      "tvg_id": "BanglaPlusHD",
+      "servers": {
+        "server 1": "https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8"
+      }
+    },
+    {
       "name": "BHI Channel",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/bhi-channel.png",
       "group": "Indian Bangla",
@@ -1311,15 +1312,6 @@
       "tvg_id": "MilanTV.it@SD",
       "servers": {
         "server 1": "http://team-tv.co:81/milan/index.m3u8"
-      }
-    },
-    {
-      "name": "2TV Sport",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/2tv_sport.png",
-      "group": "Sports",
-      "tvg_id": "2TVSport.sports",
-      "servers": {
-        "server 1": "https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8"
       }
     },
     {
@@ -1953,6 +1945,15 @@
       }
     },
     {
+      "name": "Khushboo",
+      "logo": "https://s3.aynaott.com/storage/d90eb718a6674494d2dac28e1d96bf44",
+      "group": "Indian Bangla",
+      "tvg_id": "dc4a5da2-9423-4c3a-ac8e-62086ff7b6f1",
+      "servers": {
+        "server 1": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8?e=1784102631&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=98108f8c82a0dc91e30e52fe77713a09"
+      }
+    },
+    {
       "name": "R Plus",
       "logo": "https://s3.aynaott.com/storage/9531f970bb7abf30ac2a48f40838c3a1",
       "group": "Indian Bangla",
@@ -2142,7 +2143,8 @@
       "group": "Indian Entertainment",
       "tvg_id": "SuriyanTV.in@SD",
       "servers": {
-        "server 1": "https://stream.ottlive.co.in/suriyantvtamil/index.m3u8"
+        "server 1": "https://stream.ottlive.co.in/suriyantvtamil/index.m3u8",
+        "server 2": "https://hlslive.olidigital.in/suriyantv/suriyantv/index.m3u8"
       }
     },
     {
