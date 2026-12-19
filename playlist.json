@@ -357,6 +357,15 @@
       }
     },
     {
+      "name": "Amar Digital TV",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/amar_digital_tv.png",
+      "group": "Bangla",
+      "tvg_id": "Amar Digital TV",
+      "servers": {
+        "server 1": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/amardigital.stream/playlist.m3u8"
+      }
+    },
+    {
       "name": "Ayna TV",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ayna-tv.png",
       "group": "Bangladesh",
@@ -613,16 +622,8 @@
       "tvg_id": "ekushey.bd",
       "servers": {
         "server 1": "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8",
-        "server 2": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/index.m3u8"
-      }
-    },
-    {
-      "name": "Ekushey TV (480p)",
-      "logo": "",
-      "group": "Unknown",
-      "tvg_id": "",
-      "servers": {
-        "server 1": "https://ekusheyserver.com/etvlivesn.m3u8"
+        "server 2": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/ekusheytv-8-org.stream/index.m3u8",
+        "server 3": "https://ekusheyserver.com/etvlivesn.m3u8"
       }
     },
     {
@@ -1218,6 +1219,15 @@
       }
     },
     {
+      "name": "ZB Music",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/zb-music.png",
+      "group": "Indian Bangla",
+      "tvg_id": "ZBMusic.in@HD",
+      "servers": {
+        "server 1": "https://server.zillarbarta.com/zbmusic/index.m3u8"
+      }
+    },
+    {
       "name": "ABP Ananda",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/in_abp_ananda.png",
       "group": "Bangla News",
@@ -1301,12 +1311,11 @@
     },
     {
       "name": "KTV Bangla",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/in_ktv_bangla.png",
-      "group": "Bangla News",
-      "tvg_id": "KTVBangla.in",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ktv-bangla.png",
+      "group": "Indian Bangla",
+      "tvg_id": "KTVBangla.in@SD",
       "servers": {
-        "server 1": "https://stream.ottlive.co.in/ktvbangla/index.m3u8",
-        "server 2": "https://server.livelegitpro.in:9899/tribetv/tribetv/index.m3u8"
+        "server 1": "https://server.livelegitpro.in:9899/tribetv/tribetv/index.m3u8"
       }
     },
     {
@@ -1416,6 +1425,15 @@
       "tvg_id": "2TVSport.sports",
       "servers": {
         "server 1": "https://tv.cdn.xsg.ge/gpb-2tv/index.m3u8"
+      }
+    },
+    {
+      "name": "Al Iraqia Sport",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/al_iraqia_sport.png",
+      "group": "Sports",
+      "tvg_id": "AlIraqiaSport.sports",
+      "servers": {
+        "server 1": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"
       }
     },
     {
@@ -1702,6 +1720,24 @@
       "tvg_id": "LimonTV.cr@SD",
       "servers": {
         "server 1": "http://k4.usastreams.com/limontv1/limontv1/playlist.m3u8"
+      }
+    },
+    {
+      "name": "Metaleitor TV",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/metaleitor_tv.png",
+      "group": "Music",
+      "tvg_id": "MetaleitorTV.us@SD",
+      "servers": {
+        "server 1": "https://vs20.live.opencaster.com/metaleitortv_423d3342/index.m3u8"
+      }
+    },
+    {
+      "name": "Union TV",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/union_tv.png",
+      "group": "Music",
+      "tvg_id": "iontv.us",
+      "servers": {
+        "server 1": "https://tigocloud.desdeparaguay.net/800tv/800tv/playlist.m3u8"
       }
     },
     {
