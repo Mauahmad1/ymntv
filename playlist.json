@@ -243,6 +243,15 @@
       }
     },
     {
+      "name": "My TV HD",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/my_tv_hd.png",
+      "group": "Bangla",
+      "tvg_id": "mytv.bd",
+      "servers": {
+        "server 1": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8"
+      }
+    },
+    {
       "name": "NAN TV",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/nan-tv.png",
       "group": "Review",
@@ -267,9 +276,8 @@
       "tvg_id": "rtv.bd",
       "servers": {
         "server 1": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
-        "server 2": "https://j6nfugukcl.gpcdn.net/tile_6/master.m3u8",
-        "server 3": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
-        "server 4": "https://tvsen6.aynaott.com/rtv/index.m3u8"
+        "server 2": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
+        "server 3": "https://tvsen6.aynaott.com/rtv/index.m3u8"
       }
     },
     {
@@ -492,6 +500,15 @@
       "tvg_id": "SomoyNews.bd",
       "servers": {
         "server 1": "https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/422.ts"
+      }
+    },
+    {
+      "name": "Ekattor TV",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/bd_ekattor_tv.png",
+      "group": "Bangla News",
+      "tvg_id": "EkattorTV.bd",
+      "servers": {
+        "server 1": "https://nkafmbewiff.gpcdn.net/tile_1/master.m3u8"
       }
     },
     {
@@ -848,11 +865,10 @@
     {
       "name": "Sony Aath",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sony-aath.png",
-      "group": "Indian Bangla",
+      "group": "New Backups",
       "tvg_id": "SonyAath.in@SD",
       "servers": {
-        "server 1": "http://27.124.71.27/Sony_Aath/index.m3u8",
-        "server 2": "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w_720/index.m3u8"
+        "server 1": "https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w_720/index.m3u8"
       }
     },
     {
@@ -969,10 +985,9 @@
       "servers": {
         "server 1": "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8",
         "server 2": "https://fta.ektv.in/live/202/master.m3u8",
-        "server 3": "https://mumbai-edge.smartplaytv.in/RongeenTV/index.m3u8",
-        "server 4": "https://mumt05.tangotv.in/87NeALx2RONGEENTV/index.m3u8",
-        "server 5": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
-        "server 6": "https://stream.ottlive.co.in/rongeentv/index.m3u8"
+        "server 3": "https://mumt05.tangotv.in/87NeALx2RONGEENTV/index.m3u8",
+        "server 4": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
+        "server 5": "https://stream.ottlive.co.in/rongeentv/index.m3u8"
       }
     },
     {
@@ -1100,15 +1115,6 @@
       }
     },
     {
-      "name": "Bangla+ HD",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/bangla_plus_hd.png",
-      "group": "Bangla",
-      "tvg_id": "BanglaPlusHD",
-      "servers": {
-        "server 1": "https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8"
-      }
-    },
-    {
       "name": "BHI Channel",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/bhi_channel.png",
       "group": "Bangla",
@@ -1187,9 +1193,11 @@
       "tvg_id": "sangeetbangla.in",
       "servers": {
         "server 1": "http://103.175.73.12:8080/live/379/379_0.m3u8",
-        "server 2": "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/index.m3u8",
-        "server 3": "https://cdn.pishow.tv/ott/live/1143/master.m3u8",
-        "server 4": "https://fta.ektv.in/live/379/master.m3u8"
+        "server 2": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8?e=1784102630&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36c90e8e5a1cee8374378d93fb7c4971",
+        "server 3": "https://mumt05.tangotv.in/87NeALx2SANGEETBANGLA/index.m3u8",
+        "server 4": "https://cdn.pishow.tv/ott/live/1143/master.m3u8",
+        "server 5": "https://fta.ektv.in/live/379/master.m3u8",
+        "server 6": "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8"
       }
     },
     {
@@ -1295,11 +1303,12 @@
     },
     {
       "name": "KTV Bangla",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ktv-bangla.png",
-      "group": "Indian Bangla",
-      "tvg_id": "KTVBangla.in@SD",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/in_ktv_bangla.png",
+      "group": "Bangla News",
+      "tvg_id": "KTVBangla.in",
       "servers": {
-        "server 1": "https://server.livelegitpro.in:9899/tribetv/tribetv/index.m3u8"
+        "server 1": "https://stream.ottlive.co.in/ktvbangla/index.m3u8",
+        "server 2": "https://server.livelegitpro.in:9899/tribetv/tribetv/index.m3u8"
       }
     },
     {
@@ -1375,6 +1384,15 @@
       }
     },
     {
+      "name": "Setanta Sports+ 2",
+      "logo": "https://i.imgur.com/ZtoZQUV.png",
+      "group": "Sports",
+      "tvg_id": "SetantaSport.sports",
+      "servers": {
+        "server 1": "http://85.117.61.84/setanta2/index.m3u8"
+      }
+    },
+    {
       "name": "Milan TV",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/milan_tv.png",
       "group": "Sports",
@@ -1444,6 +1462,15 @@
       "tvg_id": "InterTV.it@SD",
       "servers": {
         "server 1": "https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8"
+      }
+    },
+    {
+      "name": "MRTV Sports",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/mrtv-sports-d111012fdd.png",
+      "group": "Sports",
+      "tvg_id": "MRTVSports.mm@SD",
+      "servers": {
+        "server 1": "https://mrtvott.com/cache/MRTV-SPORT/master.m3u8"
       }
     },
     {
@@ -2130,7 +2157,8 @@
       "group": "Indian Entertainment",
       "tvg_id": "DesiChannel.in",
       "servers": {
-        "server 1": "https://livestream.unlimitedcdn.com/agm-dc/desi-channel/index.m3u8"
+        "server 1": "https://livestream.unlimitedcdn.com/agm-dc/desi-channel/index.m3u8",
+        "server 2": "https://desichannel.kableone.com/desichannel/master.m3u8"
       }
     },
     {
@@ -2309,8 +2337,7 @@
       "group": "International",
       "tvg_id": "ShansonTV.ru",
       "servers": {
-        "server 1": "https://streaming.thestream.cyou/live/7009.m3u8",
-        "server 2": "http://hls-shansontv.cdnvideo.ru/shansontv/shansontv-sd.smil/playlist.m3u8"
+        "server 1": "https://streaming.thestream.cyou/live/7009.m3u8"
       }
     },
     {
@@ -2338,6 +2365,15 @@
       "tvg_id": "ADNTVPlus.fr",
       "servers": {
         "server 1": "https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8"
+      }
+    },
+    {
+      "name": "Disney Channel",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/disney-channel-india.png",
+      "group": "Kids",
+      "tvg_id": "DisneyChannel.in@HD",
+      "servers": {
+        "server 1": "http://212.5.144.156:8080/disney/index.m3u8"
       }
     },
     {
