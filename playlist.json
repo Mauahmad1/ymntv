@@ -253,6 +253,15 @@
       }
     },
     {
+      "name": "My TV",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/my-tv.png",
+      "group": "Bangladesh",
+      "tvg_id": "MyTV.bd",
+      "servers": {
+        "server 1": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/mytv-up-off.stream/index.m3u8"
+      }
+    },
+    {
       "name": "My TV HD",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/my_tv_hd.png",
       "group": "Bangla",
@@ -300,15 +309,6 @@
         "server 1": "https://nkafmbewiff.gpcdn.net/tile_3/master.m3u8",
         "server 2": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/satvoff5666.stream/playlist.m3u8",
         "server 3": "https://tvsen6.aynaott.com/rELXJLYUFGULIKBHBkdu/index.m3u8"
-      }
-    },
-    {
-      "name": "SRK",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/srk.png",
-      "group": "Bangladesh",
-      "tvg_id": "SRK.bd",
-      "servers": {
-        "server 1": "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/playlist.m3u8"
       }
     },
     {
@@ -764,15 +764,6 @@
       }
     },
     {
-      "name": "NTV TV UK",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/ntv_tv_uk.png",
-      "group": "Bangla",
-      "tvg_id": "NTVtvUK",
-      "servers": {
-        "server 1": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/ntvuk00332211.stream/playlist.m3u8"
-      }
-    },
-    {
       "name": "NTV Europe",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/ntv-europe.png",
       "group": "Backup",
@@ -1038,7 +1029,8 @@
         "server 2": "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/cf883da3-f9f5-4c70-b0ef-b3ac2e2ad1e3/index.m3u8",
         "server 3": "https://cdn.pishow.tv/ott/live/1231/master.m3u8",
         "server 4": "https://stream.ottlive.co.in/rplusgold/index.m3u8",
-        "server 5": "https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/cf883da3-f9f5-4c70-b0ef-b3ac2e2ad1e3/5552ef1c-ee8a-4743-8321-08b260d3b1f3/0.m3u8"
+        "server 5": "https://thelegitpro.in/pntv/rplusnews24x7/tracks-v1a1/mono.m3u8",
+        "server 6": "https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/cf883da3-f9f5-4c70-b0ef-b3ac2e2ad1e3/5552ef1c-ee8a-4743-8321-08b260d3b1f3/0.m3u8"
       }
     },
     {
@@ -1149,15 +1141,6 @@
       "tvg_id": "BalurghatTV.intl",
       "servers": {
         "server 1": "http://94.136.188.21:8000/live/rctvdemo/index.m3u8"
-      }
-    },
-    {
-      "name": "Bangla+ HD",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/bangla_plus_hd.png",
-      "group": "Bangla",
-      "tvg_id": "BanglaPlusHD",
-      "servers": {
-        "server 1": "https://live-stream.utkalbongo.com/hls/livebanglatvstream.m3u8"
       }
     },
     {
@@ -1466,15 +1449,6 @@
       }
     },
     {
-      "name": "Al Iraqia Sport",
-      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/al_iraqia_sport.png",
-      "group": "Sports",
-      "tvg_id": "AlIraqiaSport.sports",
-      "servers": {
-        "server 1": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"
-      }
-    },
-    {
       "name": "CBN TV",
       "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/cbn_tv.png",
       "group": "Sports",
@@ -1762,6 +1736,15 @@
       "tvg_id": "LimonTV.cr@SD",
       "servers": {
         "server 1": "http://k4.usastreams.com/limontv1/limontv1/playlist.m3u8"
+      }
+    },
+    {
+      "name": "Metaleitor TV",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/metaleitor_tv.png",
+      "group": "Music",
+      "tvg_id": "MetaleitorTV.us@SD",
+      "servers": {
+        "server 1": "https://vs20.live.opencaster.com/metaleitortv_423d3342/index.m3u8"
       }
     },
     {
@@ -2091,12 +2074,12 @@
       }
     },
     {
-      "name": "Khushboo",
-      "logo": "https://s3.aynaott.com/storage/d90eb718a6674494d2dac28e1d96bf44",
+      "name": "R Plus",
+      "logo": "https://s3.aynaott.com/storage/9531f970bb7abf30ac2a48f40838c3a1",
       "group": "Indian Bangla",
-      "tvg_id": "dc4a5da2-9423-4c3a-ac8e-62086ff7b6f1",
+      "tvg_id": "8dc64f21-7dc8-4a41-a583-ddec9f112aeb",
       "servers": {
-        "server 1": "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8?e=1784102631&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=98108f8c82a0dc91e30e52fe77713a09"
+        "server 1": "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8"
       }
     },
     {
@@ -2286,16 +2269,6 @@
       }
     },
     {
-      "name": "Suriyan TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/suriyan-tv.png",
-      "group": "Indian Entertainment",
-      "tvg_id": "SuriyanTV.in@SD",
-      "servers": {
-        "server 1": "https://stream.ottlive.co.in/suriyantvtamil/index.m3u8",
-        "server 2": "https://hlslive.olidigital.in/suriyantv/suriyantv/index.m3u8"
-      }
-    },
-    {
       "name": "TamilVision-TV",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/tamilvision-tv-1080p.png",
       "group": "Indian Entertainment",
@@ -2430,15 +2403,6 @@
       "tvg_id": "PaighanTV.pk@SD",
       "servers": {
         "server 1": "https://cdn4.mjunoon.tv:8087/streamtest/107M/chunks.m3u8"
-      }
-    },
-    {
-      "name": "Quran TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/quran-tv.png",
-      "group": "Backup",
-      "tvg_id": "QuranTV.iq",
-      "servers": {
-        "server 1": "https://live.kwikmotion.com/sharjahtvquranlive/shqurantv.smil/playlist.m3u8"
       }
     },
     {
