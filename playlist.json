@@ -440,7 +440,8 @@
       "group": "Backup",
       "tvg_id": "AnandaTV.bd",
       "servers": {
-        "server 1": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8"
+        "server 1": "http://live-stream.amarbanglatv.in:8080/hls/sanandatv/index.m3u8",
+        "server 2": "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8"
       }
     },
     {
@@ -458,8 +459,7 @@
       "group": "Backup",
       "tvg_id": "MovieBangla.bd",
       "servers": {
-        "server 1": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/moviebanglalink2.stream/tracks-v1a1/mono.m3u8",
-        "server 2": "https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8"
+        "server 1": "https://drk6xq0vhn.gpcdn.net/hls/movie_bangla.m3u8"
       }
     },
     {
@@ -487,8 +487,7 @@
       "tvg_id": "MUSICBANGLA",
       "servers": {
         "server 1": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/playlist.m3u8",
-        "server 2": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/tracks-v1a1/mono.m3u8",
-        "server 3": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/playlist.m3u8"
+        "server 2": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/musicbangla2025.stream/playlist.m3u8"
       }
     },
     {
@@ -640,8 +639,7 @@
       "tvg_id": "IslamicTV.bd",
       "servers": {
         "server 1": "https://drk6xq0vhn.gpcdn.net/hls/islamic_tv.m3u8",
-        "server 2": "http://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/islamictvbd.stream/index.m3u8",
-        "server 3": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/islamictvbd.stream/index.m3u8"
+        "server 2": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/islamictvbd.stream/index.m3u8"
       }
     },
     {
@@ -958,7 +956,17 @@
       "tvg_id": "Sanandatv",
       "servers": {
         "server 1": "http://27.124.71.27/Sun_Bangla/index.m3u8",
-        "server 2": "http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8"
+        "server 2": "http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8",
+        "server 3": "http://115.187.41.216:8080/sanandatv.ts"
+      }
+    },
+    {
+      "name": "Sananda Bangladesh",
+      "logo": "https://raw.githubusercontent.com/time2shine/IPTV-logos/main/logos/sananda_bangladesh.png",
+      "group": "Bangla",
+      "tvg_id": "SanandaBangladesh.bd",
+      "servers": {
+        "server 1": "http://115.187.41.216:8080/hls/sanandatv/index.m3u8"
       }
     },
     {
@@ -968,15 +976,6 @@
       "tvg_id": "custom.tentvprime",
       "servers": {
         "server 1": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/primetv.stream/tracks-v1a1/mono.m3u8"
-      }
-    },
-    {
-      "name": "Sristi TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/sristi-tv-772e078ab196764d315f.png",
-      "group": "Indian Entertainment",
-      "tvg_id": "SristiTV.in@SD",
-      "servers": {
-        "server 1": "https://stream.ottlive.co.in/sristitv/index.m3u8"
       }
     },
     {
@@ -1001,7 +1000,8 @@
         "server 2": "https://fta.ektv.in/live/202/master.m3u8",
         "server 3": "https://mumbai-edge.smartplaytv.in/RongeenTV/index.m3u8",
         "server 4": "https://mumt05.tangotv.in/87NeALx2RONGEENTV/index.m3u8",
-        "server 5": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8"
+        "server 5": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
+        "server 6": "https://stream.ottlive.co.in/rongeentv/index.m3u8"
       }
     },
     {
@@ -1475,7 +1475,8 @@
       "group": "Bangla",
       "tvg_id": "amarbangla.bd",
       "servers": {
-        "server 1": "http://103.172.152.218:8086/0.ts"
+        "server 1": "http://103.172.152.218:8086/0.ts",
+        "server 2": "http://115.187.41.216:8080/hls/amarbangla/index.m3u8"
       }
     },
     {
@@ -2194,17 +2195,6 @@
       }
     },
     {
-      "name": "Polimer TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/polimer-tv.png",
-      "group": "Indian Entertainment",
-      "tvg_id": "PolimerTV.in@SD",
-      "servers": {
-        "server 1": "https://cdn.pishow.tv/ott/live/1241/master.m3u8",
-        "server 2": "https://mumt04.tangotv.in/m18aqlK4POLIMERTV/index.m3u8",
-        "server 3": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/PolimerTV.m3u8"
-      }
-    },
-    {
       "name": "Pravasi Channel",
       "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/pravasi-channel.png",
       "group": "Indian Entertainment",
@@ -2362,12 +2352,13 @@
       }
     },
     {
-      "name": "Quran TV",
-      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/quran-tv.png",
+      "name": "Polimer TV",
+      "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/polimer-tv.png",
       "group": "Backup",
-      "tvg_id": "QuranTV.iq",
+      "tvg_id": "PolimerTV.in@SD",
       "servers": {
-        "server 1": "https://live.kwikmotion.com/sharjahtvquranlive/shqurantv.smil/playlist.m3u8"
+        "server 1": "https://mumt04.tangotv.in/m18aqlK4POLIMERTV/index.m3u8",
+        "server 2": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/PolimerTV.m3u8"
       }
     },
     {
