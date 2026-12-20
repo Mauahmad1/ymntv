@@ -60,6 +60,31 @@ BANGLA_LANGUAGE_VALUES = {
 
 
 # ==================================================
+# SPORTS CHANNEL FILTER
+# ==================================================
+#
+# Any channel that looks like a sports channel is selected
+# (even if it is not Bangla) and its group-title is rewritten
+# to SPORTS_GROUP_NAME in both the M3U and the JSON output.
+
+SPORTS_GROUP_NAME = "Sports"
+
+SPORTS_GROUP_WORDS = ("sport",)
+
+SPORTS_NAME_KEYWORDS = (
+    "sports", "sport", "cricket", "football", "soccer",
+    "futbol", "tennis", "golf", "wrestling", "wwe", "ufc",
+    "boxing", "nba", "nfl", "nhl", "mlb", "f1", "formula 1",
+    "motogp", "racing", "hockey", "rugby", "kabaddi",
+    "willow", "bein", "espn", "eurosport", "dazn",
+    "sky sports", "star sports", "ten sports", "sony ten",
+    "supersport", "fox sports", "gazi tv", "t sports",
+    "ptv sports", "a sports", "dd sports", "sony sports",
+    "sports18", "sports 18", "ssc", "arryadia",
+)
+
+
+# ==================================================
 # M3U CHANNEL ORDER
 # ==================================================
 #
@@ -469,6 +494,58 @@ def is_bangla(entry: Entry) -> bool:
 
 
 # ==================================================
+# SPORTS FILTER
+# ==================================================
+
+def is_sports(entry: Entry) -> bool:
+
+    group = entry.metadata("group-title").casefold()
+
+    if any(word in group for word in SPORTS_GROUP_WORDS):
+        return True
+
+    # Padded with spaces so keywords match whole words only
+    # (for example "f1" will not match inside "wf1x").
+    searchable = " " + re.sub(
+        r"[^a-z0-9]+",
+        " ",
+        f"{entry.name} {entry.metadata('tvg-id')}".casefold()
+    ).strip() + " "
+
+    return any(
+        f" {keyword} " in searchable
+        for keyword in SPORTS_NAME_KEYWORDS
+    )
+
+
+def set_group(entry: Entry, group: str) -> None:
+    """
+    Rewrites (or adds) group-title in the #EXTINF line,
+    so the M3U and JSON both show the channel inside `group`.
+    """
+
+    pattern = re.compile(r'(group-title=")[^"]*(")', re.I)
+
+    def fix(line: str) -> str:
+
+        if pattern.search(line):
+            return pattern.sub(
+                lambda m: m.group(1) + group + m.group(2),
+                line
+            )
+
+        return re.sub(
+            r'^(#EXTINF:-?[\d.]+)',
+            lambda m: f'{m.group(1)} group-title="{group}"',
+            line,
+            count=1
+        )
+
+    entry.lines[0] = fix(entry.lines[0])
+    entry.info = fix(entry.info)
+
+
+# ==================================================
 # STREAM HEADERS
 # ==================================================
 
@@ -794,10 +871,16 @@ def main() -> int:
                 source
             )
 
-            selected = [
-                entry for entry in found
-                if is_bangla(entry)
-            ]
+            selected = []
+
+            for entry in found:
+
+                if is_sports(entry):
+                    set_group(entry, SPORTS_GROUP_NAME)
+                    selected.append(entry)
+
+                elif is_bangla(entry):
+                    selected.append(entry)
 
             all_entries.extend(selected)
 
@@ -816,7 +899,7 @@ def main() -> int:
     if not all_entries:
 
         print(
-            "ERROR: No Bangla entries found; "
+            "ERROR: No Bangla/Sports entries found; "
             "refusing to overwrite output.",
             file=sys.stderr
         )
@@ -951,7 +1034,7 @@ def main() -> int:
     print("\n========== SUMMARY ==========")
 
     print(f"Sources: {len(sources)}")
-    print(f"Bangla candidates: {len(all_entries)}")
+    print(f"Bangla/Sports candidates: {len(all_entries)}")
     print(f"Unique URLs checked: {len(entries)}")
     print(f"Live URLs: {len(live)}")
     print(f"Dead URLs: {dead}")
