@@ -1,4 +1,3 @@
-
 name: Update Bangla IPTV Playlist
 
 on:
@@ -35,7 +34,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add live-bangla.m3u playlist.json
+          git add live-bangla.m3u online-playlist.m3u playlist.json
 
           if git diff --cached --quiet; then
             echo "Playlists unchanged; no commit needed."
