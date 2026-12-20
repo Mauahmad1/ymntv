@@ -95,11 +95,12 @@ SPORTS_NAME_KEYWORDS = (
 #   3. Sports channels        (in the order written below)
 #   4. Everything else        (original playlist order)
 #
-# Names are matched case-insensitively with extra spaces ignored.
+# Names are matched through canonical_key() (see CHANNEL ALIASES
+# below), so "T Sports" and "T Sports HD" count as the same name.
 # Add or remove names freely; the position in each list is the
 # position in the output file.
 #
-# JSON output is NOT affected by this ordering.
+# JSON output uses the same channel order.
 
 BANGLADESHI_ORDER = [
 
@@ -288,16 +289,111 @@ TIER_OTHER = 3
 
 
 # ==================================================
+# CHANNEL ALIASES  (same channel, different names)
+# ==================================================
+#
+# Every name in one group is treated as ONE channel.
+# Only one stream per channel is kept in the M3U: the fastest one.
+#
+# Quality tags (HD, FHD, UHD, SD, 4K, 480p, 720p, 1080p) and anything
+# inside ( ) [ ] are ignored automatically, so you do NOT need to list
+# "T Sports HD" next to "T Sports"; they already match.
+# Use this list only for real spelling/name differences,
+# for example GTV = Gazi TV.
+#
+# Add your own groups freely.
+
+CHANNEL_ALIASES = [
+    ["T Sports", "T-Sports", "TSports", "T Sports Bangladesh"],
+    ["Gazi TV", "GTV", "G TV", "Gazi Television"],
+    ["BTV", "BTV National", "BTV Bangladesh", "Bangladesh Television"],
+    ["Maasranga TV", "Maasranga", "Masranga TV", "Masranga"],
+    ["Somoy TV", "Somoy News", "Somoy"],
+    ["Jamuna TV", "Jamuna"],
+    ["Ekattor TV", "Ekattor"],
+    ["Ekushey TV", "Ekushey Television"],
+    ["Channel 9", "Channel Nine"],
+    ["Channel i", "Channel I Bangladesh"],
+    ["Channel 24", "Channel24"],
+    ["NTV", "NTV Bangladesh", "NTV Bangla"],
+    ["RTV", "RTV Bangladesh"],
+    ["My TV", "MyTV"],
+    ["Deepto TV", "Dipto TV", "Deepto Television"],
+    ["Boishakhi TV", "Baishakhi TV"],
+    ["Independent TV", "Independent Television"],
+    ["Asian TV", "Asian Television"],
+    ["News 24", "News24"],
+    ["Rupashi Bangla", "Ruposhi Bangla"],
+    ["Enter 10 Bangla", "Enter10 Bangla", "Enterr10 Bangla"],
+    ["Sony Aath", "Aakash Aath", "Aakaash Aath", "Akash Aath"],
+    ["Sananda", "Sananda TV"],
+    ["Dhoom Music", "Dhoom Music Bangla"],
+    ["ABP Ananda", "ABP Ananda News"],
+    ["News18 Bangla", "News 18 Bangla"],
+    ["Zee 24 Ghanta", "Zee 24 Ghanta Bangla"],
+]
+
+
+# ==================================================
 # NAME NORMALIZATION
 # ==================================================
 
-def normalize_name(name: str) -> str:
+BRACKET_RE = re.compile(r"[\(\[\{][^\)\]\}]*[\)\]\}]")
+
+QUALITY_RE = re.compile(
+    r"\b(?:hd|fhd|uhd|sd|4k|hevc|\d{3,4}p)\b"
+)
+
+
+def clean_name(name: str) -> str:
     """
     Case-insensitive comparison.
-    Multiple spaces are treated as one space.
+    Removes (...) / [...] parts and quality tags such as HD,
+    punctuation is ignored and multiple spaces become one.
+
+    "T Sports HD (5) (5)" -> "t sports"
+    "Channel 9 HD"        -> "channel 9"
     """
 
-    return " ".join(name.casefold().split())
+    text = name.casefold()
+
+    text = BRACKET_RE.sub(" ", text)
+
+    text = QUALITY_RE.sub(" ", text)
+
+    text = re.sub(r"[\W_]+", " ", text)
+
+    return " ".join(text.split())
+
+
+def _build_alias_map() -> dict[str, str]:
+
+    table: dict[str, str] = {}
+
+    for group in CHANNEL_ALIASES:
+
+        canonical = clean_name(group[0])
+
+        for alias in group:
+
+            table[clean_name(alias)] = canonical
+
+    return table
+
+
+ALIAS_MAP = _build_alias_map()
+
+
+def canonical_key(name: str) -> str:
+    """
+    One key per real channel.
+    "T Sports", "T Sports HD", "T-Sports"     -> "t sports"
+    "GTV", "G TV", "GTV HD", "Gazi TV"        -> "gazi tv"
+    """
+
+    key = clean_name(name)
+
+    return ALIAS_MAP.get(key, key)
 
 
 def _build_rank_table() -> dict[str, tuple[int, int]]:
@@ -312,9 +408,10 @@ def _build_rank_table() -> dict[str, tuple[int, int]]:
 
         for position, name in enumerate(names):
 
-            # If a name is listed twice, the earliest tier/position wins.
+            # If a channel is listed twice (or under two aliases),
+            # the earliest tier/position wins.
             table.setdefault(
-                normalize_name(name),
+                canonical_key(name),
                 (tier, position)
             )
 
@@ -322,34 +419,6 @@ def _build_rank_table() -> dict[str, tuple[int, int]]:
 
 
 RANK_TABLE = _build_rank_table()
-
-
-def m3u_rank(entry) -> tuple[int, int]:
-    """
-    Sort key for the M3U file: (tier, position inside tier).
-    Python's sort is stable, so channels that share a rank
-    (for example everything in "other") keep their original order.
-    """
-
-    name = normalize_name(entry.name)
-
-    # Exact name match.
-    if name in RANK_TABLE:
-        return RANK_TABLE[name]
-
-    # T Sports duplicates in the source playlist carry junk suffixes
-    # like "T Sports HD (5) (5) (5)"; treat them as plain T Sports HD.
-    if name.startswith("t sports hd"):
-        return RANK_TABLE["t sports hd"]
-
-    # Any other channel in a sports group goes after the named sports
-    # channels, but still before "other".
-    group = entry.metadata("group-title").casefold()
-
-    if "sport" in group:
-        return (TIER_SPORTS, len(SPORTS_ORDER))
-
-    return (TIER_OTHER, 0)
 
 
 # ==================================================
@@ -362,6 +431,7 @@ class Entry:
     info: str
     url: str
     source: str
+    speed: float = float("inf")   # seconds; filled by the stream check
 
     @property
     def name(self) -> str:
@@ -378,6 +448,40 @@ class Entry:
         )
 
         return match.group(1).strip() if match else ""
+
+
+def channel_key(entry: Entry) -> str:
+    """
+    Identity of the channel an entry belongs to.
+    Nameless entries are never merged with each other.
+    """
+
+    key = canonical_key(entry.name)
+
+    return key or f"unknown {entry.url}"
+
+
+def m3u_rank(entry: Entry) -> tuple[int, int]:
+    """
+    Sort key for the output files: (tier, position inside tier).
+    Python's sort is stable, so channels that share a rank
+    (for example everything in "other") keep their original order.
+    """
+
+    key = channel_key(entry)
+
+    # Exact (canonical) name match.
+    if key in RANK_TABLE:
+        return RANK_TABLE[key]
+
+    # Any other channel in a sports group goes after the named sports
+    # channels, but still before "other".
+    group = entry.metadata("group-title").casefold()
+
+    if "sport" in group:
+        return (TIER_SPORTS, len(SPORTS_ORDER))
+
+    return (TIER_OTHER, 0)
 
 
 # ==================================================
@@ -672,20 +776,27 @@ def probe_hls(
 
 
 # ==================================================
-# CHECK ONE STREAM
+# CHECK ONE STREAM  (also measures response time)
 # ==================================================
 
 def check_entry(
     entry: Entry,
     timeout: int,
     retries: int
-) -> tuple[bool, str]:
+) -> tuple[bool, str, float]:
+    """
+    Returns (is_live, error_text, seconds).
+    `seconds` is how long the successful check took
+    (playlist + first segment for HLS). Lower = faster server.
+    """
 
     headers = headers_for(entry)
 
     last_error = ""
 
     for attempt in range(retries):
+
+        started = time.monotonic()
 
         try:
 
@@ -711,7 +822,7 @@ def check_entry(
                 ok = len(data) > 0
 
             if ok:
-                return True, ""
+                return True, "", time.monotonic() - started
 
             last_error = "empty or invalid stream response"
 
@@ -728,105 +839,121 @@ def check_entry(
         if attempt + 1 < retries:
             time.sleep(1)
 
-    return False, last_error
+    return False, last_error, float("inf")
 
 
 # ==================================================
-# BUILD JSON  (keeps all live servers, same channel order as M3U)
+# PICK ONE SERVER PER CHANNEL (FASTEST)
+# ==================================================
+
+def pick_fastest(live: list[Entry]) -> dict[str, Entry]:
+    """
+    channel key -> fastest live entry of that channel.
+    Keys keep the order in which channels first appeared.
+    """
+
+    best: dict[str, Entry] = {}
+
+    for entry in live:
+
+        key = channel_key(entry)
+
+        current = best.get(key)
+
+        if current is None or entry.speed < current.speed:
+            best[key] = entry
+
+    return best
+
+
+# ==================================================
+# BUILD JSON  (keeps all live servers, fastest first)
 # ==================================================
 
 def build_json_playlist(live: list[Entry]) -> dict:
 
-    channels = {}
-
-    channel_order = []
-
-    first_entry = {}
+    grouped: dict[str, list[Entry]] = {}
 
     for entry in live:
 
-        name = entry.name.strip() or "Unknown Channel"
+        grouped.setdefault(channel_key(entry), []).append(entry)
 
-        normalized_name = normalize_name(name)
+    built = []
 
-        if normalized_name not in channels:
+    for key, items in grouped.items():
 
-            channels[normalized_name] = {
-                "name": name,
-                "logo": entry.metadata("tvg-logo"),
-                "group": entry.metadata("group-title"),
-                "tvg_id": entry.metadata("tvg-id"),
-                "servers": {}
-            }
+        # Fastest server first (stable for equal speeds).
+        items = sorted(items, key=lambda e: e.speed)
 
-            channel_order.append(normalized_name)
+        fastest = items[0]
 
-            first_entry[normalized_name] = entry
+        channel = {
+            "name": fastest.name.strip() or "Unknown Channel",
+            "logo": "",
+            "group": "",
+            "tvg_id": "",
+            "servers": {}
+        }
 
-        channel = channels[normalized_name]
+        for item in items:
 
-        # Fill missing metadata from another source.
+            # Fill missing metadata from another source.
 
-        if not channel["logo"]:
-            channel["logo"] = entry.metadata("tvg-logo")
+            if not channel["logo"]:
+                channel["logo"] = item.metadata("tvg-logo")
 
-        if not channel["group"]:
-            channel["group"] = entry.metadata("group-title")
+            if not channel["group"]:
+                channel["group"] = item.metadata("group-title")
 
-        if not channel["tvg_id"]:
-            channel["tvg_id"] = entry.metadata("tvg-id")
+            if not channel["tvg_id"]:
+                channel["tvg_id"] = item.metadata("tvg-id")
 
-        # Keep every unique live server.
+            # Keep every unique live server.
 
-        if entry.url not in channel["servers"].values():
+            if item.url not in channel["servers"].values():
 
-            server_number = len(channel["servers"]) + 1
+                server_key = f"server {len(channel['servers']) + 1}"
 
-            server_key = f"server {server_number}"
+                channel["servers"][server_key] = item.url
 
-            channel["servers"][server_key] = entry.url
+        built.append((m3u_rank(fastest), channel))
 
     # Same order as the M3U: Bangladeshi -> Indian Bangla -> Sports -> others.
     # Stable sort keeps original order inside the same rank.
 
-    channel_order.sort(key=lambda n: m3u_rank(first_entry[n]))
+    built.sort(key=lambda pair: pair[0])
 
     return {
-        "channels": [
-            channels[name]
-            for name in channel_order
-        ]
+        "channels": [channel for _, channel in built]
     }
 
 
 # ==================================================
-# BUILD M3U
+# BUILD M3U  (one channel = one entry = fastest server)
 # ==================================================
 
 def build_m3u(live: list[Entry]) -> list[Entry]:
-
-    # One live URL per normalized channel name.
-    # The first available live server is selected.
-
-    unique_channels = {}
-
-    for entry in live:
-
-        normalized_name = normalize_name(entry.name)
-
-        if not normalized_name:
-            normalized_name = "unknown channel"
-
-        if normalized_name not in unique_channels:
-
-            unique_channels[normalized_name] = entry
 
     # Order: Bangladeshi -> Indian Bangla -> Sports -> everything else.
     # Stable sort keeps the original order for unranked channels.
 
     return sorted(
-        unique_channels.values(),
+        pick_fastest(live).values(),
         key=m3u_rank
+    )
+
+
+def write_m3u(path: Path, entries: list[Entry]) -> None:
+
+    output_lines = ["#EXTM3U"]
+
+    for entry in entries:
+
+        output_lines.extend(entry.lines)
+
+    path.write_text(
+        "\n".join(output_lines) + "\n",
+        encoding="utf-8"
     )
 
 
@@ -922,7 +1049,7 @@ def main() -> int:
     entries = list(unique_urls.values())
 
     # ----------------------------------------------
-    # CHECK ALL STREAMS
+    # CHECK ALL STREAMS (and measure speed)
     # ----------------------------------------------
 
     live_urls = set()
@@ -949,18 +1076,20 @@ def main() -> int:
 
             try:
 
-                ok, reason = future.result()
+                ok, reason, elapsed = future.result()
 
             except Exception as exc:
 
-                ok, reason = False, str(exc)
+                ok, reason, elapsed = False, str(exc), float("inf")
 
             if ok:
+
+                entry.speed = elapsed
 
                 live_urls.add(entry.url)
 
                 print(
-                    f"LIVE | {entry.name} | {entry.url}"
+                    f"LIVE | {elapsed:5.2f}s | {entry.name} | {entry.url}"
                 )
 
             else:
@@ -981,29 +1110,38 @@ def main() -> int:
     ]
 
     # ----------------------------------------------
-    # M3U: ONE CHANNEL = ONE ENTRY, CUSTOM ORDER
+    # M3U: ONE CHANNEL = ONE ENTRY (FASTEST), CUSTOM ORDER
     # ----------------------------------------------
 
     m3u_entries = build_m3u(live)
-
-    output_lines = ["#EXTM3U"]
-
-    for entry in m3u_entries:
-
-        output_lines.extend(entry.lines)
 
     output_path = ROOT / config.get(
         "output",
         "live-bangla.m3u"
     )
 
-    output_path.write_text(
-        "\n".join(output_lines) + "\n",
-        encoding="utf-8"
-    )
+    write_m3u(output_path, m3u_entries)
 
     # ----------------------------------------------
-    # JSON: KEEP ALL LIVE SERVERS, SAME CHANNEL ORDER AS M3U
+    # ONLINE M3U: ONLY https:// STREAMS (FASTEST https PER CHANNEL)
+    # ----------------------------------------------
+
+    https_live = [
+        entry for entry in live
+        if entry.url.lower().startswith("https://")
+    ]
+
+    online_entries = build_m3u(https_live)
+
+    online_path = ROOT / config.get(
+        "online_output",
+        "online-playlist.m3u"
+    )
+
+    write_m3u(online_path, online_entries)
+
+    # ----------------------------------------------
+    # JSON: ALL LIVE SERVERS (FASTEST FIRST), SAME CHANNEL ORDER AS M3U
     # ----------------------------------------------
 
     json_data = build_json_playlist(live)
@@ -1044,9 +1182,11 @@ def main() -> int:
     print(f"  Indian Bangla: {tier_counts[TIER_INDIAN_BANGLA]}")
     print(f"  Sports:        {tier_counts[TIER_SPORTS]}")
     print(f"  Other:         {tier_counts[TIER_OTHER]}")
+    print(f"Online (https) channels: {len(online_entries)}")
     print(f"JSON channels: {len(json_data['channels'])}")
 
     print(f"M3U Output: {output_path}")
+    print(f"Online M3U Output: {online_path}")
     print(f"JSON Output: {json_output_path}")
 
     return 0
